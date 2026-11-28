@@ -125,6 +125,9 @@ export function opcionesInscripcion(malla: Malla, estados: Map<string, Estado>, 
   }
 }
 
+/** Máximo de horas semanales de trabajo por estudiante (equivalencias SCT de la ULagos). */
+export const HORAS_SEMANALES_MAX = 48
+
 /** Carga recomendada por semestre (referencial, nunca bloquea la inscripción). */
 export const SCT_RECOMENDADOS = 30
 

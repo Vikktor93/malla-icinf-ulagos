@@ -2,6 +2,7 @@ import { CheckCheck } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Malla } from '../data/types'
 import { ancestros, descendientes, type Estado, type Indice } from '../lib/malla'
+import { HorasSemestre } from './HorasSemestre'
 import { Tarjeta, type Enfasis } from './Tarjeta'
 
 interface Props {
@@ -127,6 +128,12 @@ export function MapaMalla(p: Props) {
                     <p className="mt-1 text-[11px] text-mar-suave tabular-nums">
                       {hechos} de {sct} SCT
                     </p>
+                    <HorasSemestre
+                      semestre={s}
+                      dd={ramos.reduce((t, a) => t + a.dd, 0)}
+                      ta={ramos.reduce((t, a) => t + a.ta, 0)}
+                      derecha={s === malla.semestres}
+                    />
                   </div>
                   {!p.soloLectura && (
                     <button
