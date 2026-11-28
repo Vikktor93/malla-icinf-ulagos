@@ -49,6 +49,10 @@ marquen sus ramos aprobados y vean qué pueden inscribir.
   1 al 8) y hacia el Título profesional (toda la malla).
 - Vista "Mis estadísticas" con gráficos de avance por semestre y por área de formación,
   indicadores de los hitos, ramos clave pendientes y una proyección mínima de egreso.
+- Año de ingreso opcional, que se indica en la pantalla de inicio o desde la barra superior. Con él,
+  la proyección muestra el egreso según la duración de la malla y el egreso estimado según el
+  avance, con un mensaje de tono neutro cuando el estimado es posterior. Ambos aparecen también en
+  el PDF.
 - Guía integrada con el significado de cada estado y área, cómo marcar el avance, las
   equivalencias SCT de la Universidad de Los Lagos (con una calculadora de horas por asignatura) y
   cómo planificar la carga académica. El botón se anima hasta que el estudiante la
@@ -140,6 +144,7 @@ de alta resolución y en SVG vectorial.
         └── 📁assets
             ├── logo-icinf.webp
         └── 📁components
+            ├── AnioIngreso.tsx
             ├── Cinta.tsx
             ├── CorreoContacto.tsx
             ├── Detalle.tsx
@@ -160,6 +165,7 @@ de alta resolución y en SVG vectorial.
         └── 📁lib
             ├── contacto.ts
             ├── estadisticas.ts
+            ├── ingreso.ts
             ├── malla.ts
             ├── pdf.ts
             ├── pdfColores.ts
@@ -259,11 +265,11 @@ repositorio:
 
 - [x] Horas semanales de docencia directa (DD) y trabajo autónomo (TA) por semestre, en la malla,
   las estadísticas y el PDF
-- [ ] Año de ingreso en la pantalla de inicio, opcional
-- [ ] Año de ingreso visible en la barra superior, con opción para editarlo
-- [ ] Ritmo según el año de ingreso, con un mensaje de tono neutro
-- [ ] Egreso según la duración formal de la malla y egreso estimado según el avance
-- [ ] Año de ingreso, ritmo y egreso estimado en el informe PDF
+- [x] Año de ingreso en la pantalla de inicio, opcional
+- [x] Año de ingreso visible en la barra superior, con opción para editarlo
+- [x] Ritmo según el año de ingreso, con un mensaje de tono neutro
+- [x] Egreso según la duración formal de la malla y egreso estimado según el avance
+- [x] Año de ingreso, ritmo y egreso estimado en el informe PDF
 
 ### Fase 7: Accesibilidad
 
@@ -281,8 +287,8 @@ repositorio:
 ## Privacidad
 
 - El avance de cada estudiante se guarda solo en su navegador. La plataforma no tiene servidor ni
-  base de datos, y no pide datos personales. El nombre que se escribe para el PDF también queda
-  solo en el navegador.
+  base de datos, y no pide datos personales. El nombre que se escribe para el PDF y el año de
+  ingreso también quedan solo en el navegador.
 - Las visitas se miden con [Vercel Web Analytics](https://vercel.com/docs/analytics), que entrega
   cifras agregadas (visitas, país, dispositivo y sitio de origen) sin usar cookies ni identificar a
   las personas. Antes de enviar cada visita se quita la parte de la URL que contiene el avance
@@ -326,4 +332,4 @@ Si tienes una idea para mejorar la plataforma, compártela en
 
 ---
 
-**Versión:** 1.9.0 | **Última actualización:** 27 de noviembre de 2026
+**Versión:** 1.10.0 | **Última actualización:** 27 de noviembre de 2026

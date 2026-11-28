@@ -4,6 +4,22 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.10.0] - 2026-11-27
+
+Segunda parte de la fase 6: perfil y ritmo del estudiante.
+
+### Agregado
+
+- Año de ingreso opcional. En la pantalla de inicio se puede entrar con el año de ingreso, que
+  elige la malla correspondiente (2024 a 2026 para la DU 416, 2027 en adelante para la Malla 2027).
+- Etiqueta "Año de ingreso" bajo el nombre de la malla, con un panel para agregarlo, cambiarlo o
+  quitarlo.
+- Egreso según la duración de la malla y egreso estimado según el avance en la proyección de
+  egreso de Mis estadísticas. Cuando el estimado es posterior se muestra un mensaje de tono neutro
+  que invita a revisar el plan con la Dirección Docente.
+- Año de ingreso y egreso en el informe PDF: en el encabezado y en la proyección de egreso.
+- Explicación del año de ingreso en la Guía.
+
 ## [1.9.0] - 2026-11-27
 
 Pensada para la difusión entre estudiantes nuevos mediante un código QR.
