@@ -1,5 +1,6 @@
-import { BookOpen, ChartColumn, FileDown, Highlighter, LayoutGrid, Flag, Moon, Sun, Link2, ListChecks, RotateCcw, Search, X } from 'lucide-react'
+import { BookOpen, CalendarDays, ChartColumn, FileDown, Highlighter, LayoutGrid, Flag, Moon, Sun, Link2, ListChecks, RotateCcw, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AnioIngreso } from './components/AnioIngreso'
 import { Cinta } from './components/Cinta'
 import { Detalle } from './components/Detalle'
 import { Estadisticas } from './components/Estadisticas'
@@ -13,6 +14,7 @@ import { SugerirMejoras } from './components/SugerirMejoras'
 import { MALLAS } from './data/mallas'
 import type { Malla } from './data/types'
 import { calcularEstadisticas } from './lib/estadisticas'
+import { aniosIngreso, guardarIngreso, mallaDeIngreso, useIngreso } from './lib/ingreso'
 import { calcularEstados, indexar, opcionesInscripcion, semestreReferencia } from './lib/malla'
 import { useProgreso } from './lib/useProgreso'
 import { useTema } from './lib/useTema'
@@ -40,6 +42,8 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
   const [dialogoPDF, setDialogoPDF] = useState(false)
   const [guia, setGuia] = useState(false)
   const [reportar, setReportar] = useState(false)
+  const [anioIngreso, setAnioIngreso] = useIngreso(malla.id)
+  const [editarIngreso, setEditarIngreso] = useState(false)
   // Bienvenida para quien entra por primera vez sin ramos marcados (por ejemplo, desde el código QR)
   const [bienvenidaVista, setBienvenidaVista] = useState(() => {
     try {
@@ -169,6 +173,15 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
                 {malla.nombre}
                 <span className="ml-3 align-middle text-[14px] font-medium text-white/65 sm:text-[15px]">{malla.cohortes}</span>
               </h1>
+              {!soloLectura && (
+                <AnioIngreso
+                  mallaId={malla.id}
+                  anio={anioIngreso}
+                  abierto={editarIngreso}
+                  onAbrir={setEditarIngreso}
+                  onElegir={setAnioIngreso}
+                />
+              )}
               </div>
             </div>
             <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -577,6 +590,28 @@ function Bienvenida({ onElegir }: { onElegir: (id: Malla['id']) => void }) {
               </span>
             </button>
           ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <p className="text-[15px] text-white/75">
+            O entra con tu año de ingreso <span className="text-white/55">(opcional)</span>:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[...aniosIngreso('du416'), ...aniosIngreso('2027')].map((anio) => (
+              <button
+                key={anio}
+                type="button"
+                aria-label={`Ingresé en ${anio}`}
+                onClick={() => {
+                  const id = mallaDeIngreso(anio)
+                  guardarIngreso(id, anio)
+                  onElegir(id)
+                }}
+                className="flex h-10 items-center gap-1.5 rounded-full bg-white/[0.07] px-4 text-[15px] font-semibold tabular-nums ring-1 ring-white/15 transition-colors hover:bg-white hover:text-mar"
+              >
+                <CalendarDays size={15} aria-hidden /> {anio}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
