@@ -30,6 +30,8 @@ qué pueden inscribir.
   semestre del año y los pares en el segundo, con excepciones para asignaturas que se dictan en
   ambos. Los ramos del semestre del estudiante se ofrecen siempre; un ramo atrasado solo se ofrece
   si se dicta en el mismo período que ese semestre, y si no, queda como pendiente para el próximo.
+- Horas semanales de docencia directa y trabajo autónomo de cada semestre, con su desglose al pasar
+  el cursor.
 - Plan de inscripción con contador de SCT y horas semanales. Si el plan supera el tope (30 SCT o
   los SCT oficiales del semestre, lo que sea mayor) aparece un aviso informativo, que no bloquea.
 - Marcar un semestre completo de una vez, búsqueda y filtro de lo inscribible.
@@ -124,6 +126,7 @@ qué pueden inscribir.
             ├── Detalle.tsx
             ├── Estadisticas.tsx
             ├── Guia.tsx
+            ├── HorasSemestre.tsx
             ├── IconoGitHub.tsx
             ├── Inscribir.tsx
             ├── MapaMalla.tsx
@@ -230,7 +233,17 @@ repositorio:
 - [x] Gráficos incluidos en el informe PDF
 - [x] Gráficos hechos en SVG propio, compatibles con el modo oscuro y sin dependencias nuevas
 
-### Fase 6: Accesibilidad
+### Fase 6: Perfil y ritmo del estudiante
+
+- [x] Horas semanales de docencia directa (DD) y trabajo autónomo (TA) por semestre, en la malla,
+  las estadísticas y el PDF
+- [ ] Año de ingreso en la pantalla de inicio, opcional
+- [ ] Etiqueta de generación en la barra superior para editar el año de ingreso
+- [ ] Ritmo respecto de la generación del estudiante, con un mensaje de tono neutro
+- [ ] Egreso según la duración formal de la malla y egreso estimado según el avance
+- [ ] Año de ingreso, ritmo y egreso estimado en el informe PDF
+
+### Fase 7: Accesibilidad
 
 - [ ] Botón flotante de accesibilidad en la esquina inferior izquierda, con un panel de opciones
 - [ ] Lectura en voz alta (texto a voz) del detalle de cada ramo, el panel de inscripción y la Guía,
