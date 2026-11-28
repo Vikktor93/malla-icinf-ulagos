@@ -442,6 +442,16 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
             datos={estadisticas}
             onIr={(id) => setVista({ tipo: 'detalle', id })}
             onVerMalla={() => setPestana('malla')}
+            // En un avance compartido no se conoce el año de ingreso de quien lo compartió
+            anioIngreso={soloLectura ? null : anioIngreso}
+            onAgregarIngreso={
+              soloLectura
+                ? undefined
+                : () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                    setEditarIngreso(true)
+                  }
+            }
           />
         ) : (
             <MapaMalla

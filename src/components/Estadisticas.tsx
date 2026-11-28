@@ -1,19 +1,23 @@
-import { Info } from 'lucide-react'
+import { CalendarDays, Info } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
 import type { Malla } from '../data/types'
 import type { Estadisticas as Datos } from '../lib/estadisticas'
+import { calcularEgreso, textoPeriodo } from '../lib/ingreso'
 
 interface Props {
   malla: Malla
   datos: Datos
   onIr: (id: string) => void
   onVerMalla: () => void
+  /** Año de ingreso del estudiante, si lo indicó */
+  anioIngreso: number | null
+  onAgregarIngreso?: () => void
 }
 
 const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 100))
 
 /** Vista "Mis estadísticas": avance del estudiante en gráficos. */
-export function Estadisticas({ malla, datos, onIr, onVerMalla }: Props) {
+export function Estadisticas({ malla, datos, onIr, onVerMalla, anioIngreso, onAgregarIngreso }: Props) {
   const sinAvance = datos.titulo.aprobados === 0
   return (
     <div className="mx-auto max-w-[1500px] space-y-4 px-4 pb-6 sm:px-6">
@@ -39,7 +43,7 @@ export function Estadisticas({ malla, datos, onIr, onVerMalla }: Props) {
           </div>
         </Tarjeta>
 
-        <Proyeccion datos={datos} />
+        <Proyeccion malla={malla} datos={datos} anioIngreso={anioIngreso} onAgregarIngreso={onAgregarIngreso} />
 
         <RamosClave datos={datos} onIr={onIr} />
       </div>
@@ -103,8 +107,19 @@ function Anillo({ valor, total, nombre, detalle }: { valor: number; total: numbe
   )
 }
 
-function Proyeccion({ datos }: { datos: Datos }) {
+function Proyeccion({
+  malla,
+  datos,
+  anioIngreso,
+  onAgregarIngreso,
+}: {
+  malla: Malla
+  datos: Datos
+  anioIngreso: number | null
+  onAgregarIngreso?: () => void
+}) {
   const { sctPendientes, cargaSemestral, porCreditos, porPreviaturas, minimo } = datos.proyeccion
+  const egreso = anioIngreso ? calcularEgreso(anioIngreso, malla.semestres, minimo) : null
   if (sctPendientes === 0) {
     return (
       <Tarjeta titulo="Proyección de egreso">
@@ -129,11 +144,43 @@ function Proyeccion({ datos }: { datos: Datos }) {
           larga tiene {porPreviaturas} {porPreviaturas === 1 ? 'eslabón' : 'eslabones'}, y cada uno toma al menos un semestre.
         </li>
       </ul>
+      {egreso ? (
+        <div className="mt-4 border-t border-bruma pt-3">
+          <p className="text-[12px] font-semibold text-mar-suave">Ingreso {anioIngreso}</p>
+          <dl className="mt-1.5 space-y-1 text-[13px] leading-snug">
+            <div className="flex justify-between gap-3">
+              <dt className="text-mar-suave">Egreso según la duración de la malla</dt>
+              <dd className="shrink-0 text-right font-semibold">{textoPeriodo(egreso.formal)}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-mar-suave">Egreso estimado según tu avance</dt>
+              <dd className="shrink-0 text-right font-semibold">{textoPeriodo(egreso.estimado)}</dd>
+            </div>
+          </dl>
+          {egreso.posterior && (
+            <p className="mt-2 text-[12.5px] leading-snug text-mar-suave">
+              Muchas trayectorias se ajustan en el camino. Si quieres revisar tu plan, la Dirección Docente puede ayudarte.
+            </p>
+          )}
+        </div>
+      ) : (
+        onAgregarIngreso && (
+          <button
+            type="button"
+            onClick={onAgregarIngreso}
+            className="mt-4 flex items-center gap-1.5 text-left text-[13px] font-semibold text-marea underline-offset-2 hover:underline"
+          >
+            <CalendarDays size={15} className="shrink-0" aria-hidden />
+            Agrega tu año de ingreso para ver tu egreso estimado
+          </button>
+        )
+      )}
       <p className="mt-3 flex items-start gap-2 rounded-lg bg-niebla px-3 py-2.5 text-[12px] leading-snug text-mar-suave">
         <Info size={15} className="mt-px shrink-0 text-marea" aria-hidden />
         <span>
           <strong className="font-semibold text-tinta">Estimación referencial.</strong> Supone que apruebas todos los ramos que
           inscribas y no considera el período en que se dicta cada uno, así que tu egreso real puede tomar más tiempo.
+          {egreso && ' El semestre en curso cuenta como uno de los que te faltan.'}
         </span>
       </p>
     </Tarjeta>

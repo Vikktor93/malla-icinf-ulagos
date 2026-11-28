@@ -1,4 +1,4 @@
-import { ChartColumn, BookOpen, CheckCheck, FileDown, Link2, Lock, RotateCcw, Search, ShieldQuestion } from 'lucide-react'
+import { CalendarDays, ChartColumn, BookOpen, CheckCheck, FileDown, Link2, Lock, RotateCcw, Search, ShieldQuestion } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import logo from '../assets/logo-icinf.webp'
 import { AREAS } from '../data/mallas'
@@ -201,6 +201,10 @@ function UsarMalla() {
           <Item icono={<ChartColumn size={16} />} titulo="Mis estadísticas">
             La pestaña junto a la búsqueda muestra tu avance en gráficos: por semestre, por área, hacia cada hito, los ramos que
             más te conviene priorizar y una estimación mínima de los semestres que te faltan.
+          </Item>
+          <Item icono={<CalendarDays size={16} />} titulo="Año de ingreso">
+            Es opcional. Agrégalo bajo el nombre de la malla para ver en Mis estadísticas y en el PDF tu egreso según la
+            duración de la malla y tu egreso estimado según tu avance.
           </Item>
           <Item icono={<FileDown size={16} />} titulo="Descargar PDF">
             Genera un informe con tu malla, tus estadísticas en gráficos y los ramos que puedes inscribir. Puedes agregar tu nombre.
