@@ -4,6 +4,23 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.8.1] - 2026-11-27
+
+### Corregido
+
+- Malla 2027 actualizada según el plan de estudios vigente:
+  - Investigación Operativa pasa del semestre 7 al 3, y Economía del 3 al 7.
+  - Electivo de Formación Integral pasa del semestre 6 al 4, y Electivo de Área de Conocimiento I
+    del 4 al 6.
+  - Nuevas horas DD y TA en Química, Electromagnetismo, Análisis y Diseño de Algoritmos,
+    Inteligencia Artificial, Economía, Redes y Comunicación, Deep Learning, Seguridad Informática y
+    Formulación y Evaluación de Proyectos.
+  - Estructuras Discretas pasa de 5 a 4 SCT (3 DD y 3 TA) y Sistemas Operativos de 5 a 6 SCT
+    (3 DD y 6 TA).
+  - Deep Learning pasa al área de Programación y software, y Electivo de Área de Conocimiento II al
+    área de Electivos, prácticas y talleres.
+  - Los totales de la malla se mantienen: 205 h DD, 275 h TA y 300 SCT.
+
 ## [1.8.0] - 2026-11-08
 
 Primera parte de la fase 6: perfil y ritmo del estudiante.
@@ -159,6 +176,7 @@ Primera versión publicada en https://malla-icinf-ulagos.vercel.app/.
 - Guía de uso integrada y opción para reportar problemas en GitHub.
 - Indicadores de avance hacia la Licenciatura y el Título profesional.
 
+[1.8.1]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.8.1
 [1.8.0]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.8.0
 [1.7.2]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.7.2
 [1.7.1]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.7.1

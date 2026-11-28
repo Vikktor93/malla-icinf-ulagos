@@ -304,4 +304,4 @@ Si tienes una idea para mejorar la plataforma, compártela en
 
 ---
 
-**Versión:** 1.8.0 | **Última actualización:** 8 de noviembre de 2026
+**Versión:** 1.8.1 | **Última actualización:** 27 de noviembre de 2026
