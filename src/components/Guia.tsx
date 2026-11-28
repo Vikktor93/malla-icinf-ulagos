@@ -279,6 +279,10 @@ function InscribirRamos() {
           <Formula calculo="30 SCT × 27 h" resultado="810 horas en el semestre (1.620 al año)" />
         </div>
         <CalculadoraSCT />
+        <p className="mt-3 text-mar-suave">
+          En la malla, bajo los SCT de cada semestre, verás el total de horas semanales de docencia directa y trabajo autónomo.
+          Pasa el cursor o toca esa línea para ver el detalle.
+        </p>
       </Seccion>
 
       <Seccion titulo="Tu semestre">
