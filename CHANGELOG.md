@@ -4,6 +4,18 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.8.0] - 2026-11-08
+
+Primera parte de la fase 6: perfil y ritmo del estudiante.
+
+### Agregado
+
+- Horas semanales de docencia directa (DD) y trabajo autónomo (TA) de cada semestre, bajo sus SCT
+  en la malla. Al pasar el cursor, enfocarla o tocarla, un cuadro muestra el desglose, el total y
+  una nota cuando supera las 48 h semanales de referencia de la ULagos.
+- Las mismas horas en el cuadro y la tabla de "Avance por semestre" y en el detalle del PDF.
+- Explicación de las horas por semestre en la Guía.
+
 ## [1.7.2] - 2026-11-07
 
 ### Agregado
@@ -147,6 +159,7 @@ Primera versión publicada en https://malla-icinf-ulagos.vercel.app/.
 - Guía de uso integrada y opción para reportar problemas en GitHub.
 - Indicadores de avance hacia la Licenciatura y el Título profesional.
 
+[1.8.0]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.8.0
 [1.7.2]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.7.2
 [1.7.1]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.7.1
 [1.7.0]: https://github.com/Vikktor93/malla-icinf-ulagos/releases/tag/v1.7.0
