@@ -278,7 +278,7 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
     const ramos = malla.asignaturas.filter((a) => a.semestre === s)
     cuerpo.push([
       {
-        content: `Semestre ${s}   ${sumaSCT(ramos.filter((a) => aprobadas.has(a.id)))} de ${sumaSCT(ramos)} SCT aprobados`,
+        content: `Semestre ${s}   ${sumaSCT(ramos.filter((a) => aprobadas.has(a.id)))} de ${sumaSCT(ramos)} SCT aprobados   ${ramos.reduce((t, a) => t + a.dd, 0)} DD + ${ramos.reduce((t, a) => t + a.ta, 0)} TA h semanales`,
         colSpan: 6,
         styles: { fontStyle: 'bold', fillColor: NIEBLA, textColor: MAR },
       },

@@ -10,6 +10,9 @@ export interface AvanceSemestre {
   sctAprobados: number
   ramosTotal: number
   ramosAprobados: number
+  /** Horas semanales de docencia directa y de trabajo autónomo del semestre completo */
+  dd: number
+  ta: number
 }
 
 export interface AvanceArea {
@@ -78,6 +81,8 @@ export function calcularEstadisticas(malla: Malla, aprobadas: Set<string>, idx: 
       sctAprobados: sumaSCT(aprob(ramos)),
       ramosTotal: ramos.length,
       ramosAprobados: aprob(ramos).length,
+      dd: ramos.reduce((t, a) => t + a.dd, 0),
+      ta: ramos.reduce((t, a) => t + a.ta, 0),
     }
   })
 

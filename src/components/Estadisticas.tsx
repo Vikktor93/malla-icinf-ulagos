@@ -241,6 +241,9 @@ function BarrasSemestre({ datos }: { datos: Datos }) {
             <span className="block tabular-nums text-white/75">
               {info.ramosAprobados} de {info.ramosTotal} ramos aprobados
             </span>
+            <span className="mt-1 block border-t border-white/20 pt-1 tabular-nums text-white/75">
+              {info.dd} DD + {info.ta} TA = {info.dd + info.ta} h semanales
+            </span>
           </div>
         )}
       </div>
@@ -255,6 +258,7 @@ function BarrasSemestre({ datos }: { datos: Datos }) {
               <th className="py-1 font-semibold">Semestre</th>
               <th className="py-1 text-right font-semibold">SCT aprobados</th>
               <th className="py-1 text-right font-semibold">Ramos aprobados</th>
+              <th className="py-1 text-right font-semibold">Horas DD + TA</th>
             </tr>
           </thead>
           <tbody>
@@ -266,6 +270,9 @@ function BarrasSemestre({ datos }: { datos: Datos }) {
                 </td>
                 <td className="py-1 text-right">
                   {s.ramosAprobados} de {s.ramosTotal}
+                </td>
+                <td className="py-1 text-right">
+                  {s.dd} + {s.ta}
                 </td>
               </tr>
             ))}
