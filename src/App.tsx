@@ -7,6 +7,7 @@ import { Guia } from './components/Guia'
 import { IconoGitHub } from './components/IconoGitHub'
 import { Inscribir } from './components/Inscribir'
 import { MapaMalla } from './components/MapaMalla'
+import { MensajeBienvenida } from './components/MensajeBienvenida'
 import { Reportar } from './components/Reportar'
 import { SugerirMejoras } from './components/SugerirMejoras'
 import { MALLAS } from './data/mallas'
@@ -39,6 +40,22 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
   const [dialogoPDF, setDialogoPDF] = useState(false)
   const [guia, setGuia] = useState(false)
   const [reportar, setReportar] = useState(false)
+  // Bienvenida para quien entra por primera vez sin ramos marcados (por ejemplo, desde el código QR)
+  const [bienvenidaVista, setBienvenidaVista] = useState(() => {
+    try {
+      return localStorage.getItem('icinf:bienvenida-vista') === '1'
+    } catch {
+      return false
+    }
+  })
+  const cerrarBienvenida = () => {
+    setBienvenidaVista(true)
+    try {
+      localStorage.setItem('icinf:bienvenida-vista', '1')
+    } catch {
+      /* noop */
+    }
+  }
   const { tema, alternarTema } = useTema()
   const [nombre, setNombre] = useState(() => {
     try {
@@ -48,6 +65,9 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
     }
   })
   const soloLectura = prog.viendoCompartido
+  // Sin ramos marcados se muestra una interfaz simplificada: solo la malla, sin herramientas de avance
+  const sinAvance = !soloLectura && prog.aprobadas.size === 0
+  const pestanaActiva = sinAvance ? 'malla' : pestana
 
   const referencia = useMemo(() => semestreReferencia(malla, prog.aprobadas), [malla, prog.aprobadas])
   const estados = useMemo(() => calcularEstados(malla, prog.aprobadas, referencia), [malla, prog.aprobadas, referencia])
@@ -59,8 +79,8 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
   const licAprob = lic.filter((a) => prog.aprobadas.has(a.id)).reduce((t, a) => t + a.sct, 0)
   const opciones = useMemo(() => opcionesInscripcion(malla, estados, referencia), [malla, estados, referencia])
   const estadisticas = useMemo(
-    () => (pestana === 'estadisticas' ? calcularEstadisticas(malla, prog.aprobadas, idx) : null),
-    [pestana, malla, prog.aprobadas, idx],
+    () => (pestanaActiva === 'estadisticas' ? calcularEstadisticas(malla, prog.aprobadas, idx) : null),
+    [pestanaActiva, malla, prog.aprobadas, idx],
   )
   const disponibles = opciones.atrasados.length + opciones.proximo.length
   const carreraCompleta = prog.aprobadas.size === malla.asignaturas.length
@@ -201,11 +221,21 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <Cifra valor={`${sctAprob}`} sufijo={`de ${total} SCT`} texto="créditos aprobados" />
-            <Cifra valor={`${prog.aprobadas.size}`} sufijo={`de ${malla.asignaturas.length}`} texto="ramos aprobados" />
-            <Cifra valor={`${Math.round((licAprob / licTotal) * 100)}%`} texto="de avance hacia la Licenciatura" />
-            {/* El título exige aprobar toda la malla, por eso se calcula sobre el total de SCT */}
-            <Cifra valor={`${Math.round((sctAprob / total) * 100)}%`} texto="de avance hacia el Título profesional" />
+            {sinAvance ? (
+              <>
+                <Cifra valor={`${malla.semestres}`} texto="semestres" />
+                <Cifra valor={`${malla.asignaturas.length}`} texto="ramos" />
+                <Cifra valor={`${total}`} texto="créditos SCT en total" />
+              </>
+            ) : (
+              <>
+                <Cifra valor={`${sctAprob}`} sufijo={`de ${total} SCT`} texto="créditos aprobados" />
+                <Cifra valor={`${prog.aprobadas.size}`} sufijo={`de ${malla.asignaturas.length}`} texto="ramos aprobados" />
+                <Cifra valor={`${Math.round((licAprob / licTotal) * 100)}%`} texto="de avance hacia la Licenciatura" />
+                {/* El título exige aprobar toda la malla, por eso se calcula sobre el total de SCT */}
+                <Cifra valor={`${Math.round((sctAprob / total) * 100)}%`} texto="de avance hacia el Título profesional" />
+              </>
+            )}
             <button
               type="button"
               onClick={() => setVista({ tipo: 'inscribir' })}
@@ -239,8 +269,19 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
         </div>
       )}
 
+      {!bienvenidaVista && !soloLectura && prog.aprobadas.size === 0 && (
+        <MensajeBienvenida
+          onGuia={() => {
+            cerrarBienvenida()
+            setGuia(true)
+          }}
+          onCerrar={cerrarBienvenida}
+        />
+      )}
+
       {/* Herramientas */}
       <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-3 gap-y-2.5 px-4 pt-5 pb-3 sm:px-6">
+        {!sinAvance && (
         <div className="flex rounded-full bg-superficie p-1 ring-1 ring-bruma" role="tablist" aria-label="Vista">
           {(
             [
@@ -252,18 +293,19 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
               key={id}
               type="button"
               role="tab"
-              aria-selected={pestana === id}
+              aria-selected={pestanaActiva === id}
               onClick={() => setPestana(id)}
               className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold transition-colors ${
-                pestana === id ? 'bg-primario text-sobre-primario' : 'text-mar-suave hover:text-tinta'
+                pestanaActiva === id ? 'bg-primario text-sobre-primario' : 'text-mar-suave hover:text-tinta'
               }`}
             >
               {icono} {texto}
             </button>
           ))}
         </div>
+        )}
 
-        {pestana === 'malla' && (
+        {pestanaActiva === 'malla' && (
           <>
             <label className="relative">
               <span className="sr-only">Buscar asignatura</span>
@@ -293,6 +335,11 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
           </>
         )}
 
+        {sinAvance ? (
+          <p className="ml-auto max-w-md text-[13.5px] text-mar-suave">
+            Cuando marques tus ramos aprobados podrás ver tus estadísticas, compartir tu avance y descargarlo en PDF.
+          </p>
+        ) : (
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={compartir} className="flex h-9 items-center gap-2 rounded-full bg-superficie px-4 text-[14px] font-semibold ring-1 ring-bruma hover:ring-marea">
             <Link2 size={16} /> Compartir avance
@@ -350,6 +397,7 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
                   onClick={() => {
                     prog.reiniciar()
                     setConfirmarReinicio(false)
+                    setPestana('malla')
                   }}
                   className="h-9 rounded-full bg-red-700 px-4 font-semibold text-white"
                 >
@@ -371,6 +419,7 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
               </button>
             ))}
         </div>
+        )}
       </div>
 
       <main className="mt-2">
