@@ -14,6 +14,8 @@ interface Datos {
   plan: Set<string>
   /** Nombre del estudiante (opcional) para el encabezado */
   nombre?: string
+  /** Año de ingreso del estudiante (opcional) para el encabezado y el egreso estimado */
+  anioIngreso?: number | null
 }
 
 const SITIO = 'malla-icinf-ulagos.vercel.app'
@@ -47,7 +49,7 @@ async function imagenComoPNG(url: string): Promise<string | null> {
 const sumaSCT = (xs: Asignatura[]) => xs.reduce((t, a) => t + a.sct, 0)
 
 /** Genera y descarga el informe de avance en PDF. Las librerías se cargan solo al usarlo. */
-export async function descargarPDF({ malla, aprobadas, estados, referencia, plan, nombre = '' }: Datos) {
+export async function descargarPDF({ malla, aprobadas, estados, referencia, plan, nombre = '', anioIngreso = null }: Datos) {
   const [{ jsPDF }, { default: autoTable }, logoData] = await Promise.all([
     import('jspdf'),
     import('jspdf-autotable'),
@@ -90,7 +92,7 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
   doc.text(malla.nombre, W - M, 13, { align: 'right' })
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
-  doc.text(malla.cohortes, W - M, 18.5, { align: 'right' })
+  doc.text(anioIngreso ? `Año de ingreso ${anioIngreso}` : malla.cohortes, W - M, 18.5, { align: 'right' })
   doc.text(`Generado el ${fecha}`, W - M, 23.5, { align: 'right' })
 
   const cifras: [string, string][] = [
@@ -197,7 +199,7 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
 
   /* ---------------- Página 2: estadísticas ---------------- */
   doc.addPage('a4', 'landscape')
-  dibujarEstadisticas(doc, malla, calcularEstadisticas(malla, aprobadas, indexar(malla)))
+  dibujarEstadisticas(doc, malla, calcularEstadisticas(malla, aprobadas, indexar(malla)), anioIngreso)
 
   /* ---------------- Página 3: inscripción y detalle ---------------- */
   doc.addPage('a4', 'portrait')

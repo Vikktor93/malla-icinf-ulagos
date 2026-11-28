@@ -136,6 +136,7 @@ function Plataforma({ prog, malla }: { prog: ReturnType<typeof useProgreso>; mal
         // En un avance compartido no se incluye el plan propio
         plan: soloLectura ? new Set() : prog.plan,
         nombre: limpio,
+        anioIngreso: soloLectura ? null : anioIngreso,
       })
       setDialogoPDF(false)
       setAviso('PDF descargado.')

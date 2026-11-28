@@ -1,6 +1,7 @@
 import type { jsPDF } from 'jspdf'
 import type { Malla } from '../data/types'
 import type { Estadisticas } from './estadisticas'
+import { calcularEgreso, textoPeriodo } from './ingreso'
 import { BRUMA, MAR, MAR_SUAVE, MAREA, NIEBLA } from './pdfColores'
 
 const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 100))
@@ -10,7 +11,7 @@ const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 100))
  * vista de la plataforma. Todo se dibuja con trazos vectoriales: queda nítido al imprimir y el texto
  * se puede seleccionar. En papel no hay tooltips, así que cada barra lleva su valor escrito.
  */
-export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas) {
+export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, anioIngreso: number | null = null) {
   const W = 297
   const M = 12
   const gap = 6
@@ -22,7 +23,14 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas) {
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
   doc.setTextColor(MAR_SUAVE)
-  doc.text(`${malla.nombre}, ${malla.cohortes.toLowerCase()}`, W - M, 17, { align: 'right' })
+  doc.text(
+    anioIngreso ? `${malla.nombre}, año de ingreso ${anioIngreso}` : `${malla.nombre}, ${malla.cohortes.toLowerCase()}`,
+    W - M,
+    17,
+    { align: 'right' },
+  )
+  const egreso =
+    anioIngreso && e.proyeccion.sctPendientes > 0 ? calcularEgreso(anioIngreso, malla.semestres, e.proyeccion.minimo) : null
 
   const tarjeta = (x: number, y: number, w: number, h: number, titulo: string, bajada: string) => {
     doc.setFillColor('#FFFFFF')
@@ -41,7 +49,8 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas) {
 
   /* ---------------- Fila 1: hitos, proyección y ramos clave ---------------- */
   const y1 = 23
-  const h1 = 70
+  // Con año de ingreso, la fila crece para dar espacio al egreso
+  const h1 = egreso ? 80 : 70
   const w1 = (W - 2 * M - 2 * gap) / 3
 
   // Hitos
@@ -77,10 +86,31 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas) {
       doc.text(partes, x + 5, yy, { lineHeightFactor: 1.25 })
       yy += partes.length * 3.5 + 1.2
     }
+    if (egreso) {
+      yy += 1.5
+      doc.setDrawColor(BRUMA)
+      doc.setLineWidth(0.3)
+      doc.line(x + 5, yy - 3, x + w1 - 5, yy - 3)
+      const filas: [string, string][] = [
+        ['Egreso según la duración de la malla', textoPeriodo(egreso.formal)],
+        ['Egreso estimado según el avance', textoPeriodo(egreso.estimado)],
+      ]
+      for (const [etiqueta, valor] of filas) {
+        doc.setFont('helvetica', 'normal')
+        doc.setTextColor(MAR_SUAVE)
+        doc.text(etiqueta, x + 5, yy + 1)
+        doc.setFont('helvetica', 'bold')
+        doc.setTextColor(MAR)
+        doc.text(valor, x + w1 - 5, yy + 1, { align: 'right' })
+        yy += 4.2
+      }
+      doc.setFont('helvetica', 'normal')
+    }
     // Nota con ícono de información, sobre fondo suave
     doc.setFontSize(7)
     const nota = doc.splitTextToSize(
-      'Estimación referencial: supone que se aprueban todos los ramos inscritos y no considera el período en que se dicta cada uno, así que el egreso real puede tomar más tiempo.',
+      'Estimación referencial: supone que se aprueban todos los ramos inscritos y no considera el período en que se dicta cada uno, así que el egreso real puede tomar más tiempo.' +
+        (egreso ? ' El semestre en curso cuenta como uno de los que faltan.' : ''),
       w1 - 19,
     ) as string[]
     const altoNota = nota.length * 2.9 + 3.6
