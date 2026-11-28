@@ -40,6 +40,22 @@ function leerMallaElegida(): MallaId | null {
   }
 }
 
+/**
+ * Enlace directo a una malla: ?malla=2027 o ?malla=du416 (por ejemplo, el código QR para los
+ * estudiantes nuevos). Abre esa malla sin pasar por la pantalla de elección y se quita de la URL.
+ */
+function leerMallaDelEnlace(): MallaId | null {
+  const m = new URLSearchParams(location.search).get('malla')?.toLowerCase()
+  if (m !== 'du416' && m !== '2027') return null
+  try {
+    localStorage.setItem(CLAVE_MALLA, m)
+  } catch {
+    /* noop */
+  }
+  history.replaceState(null, '', location.pathname + location.hash)
+  return m
+}
+
 /** Lee un avance compartido desde el enlace: #m=2027&a=xxxx */
 function leerEnlace(): { malla: MallaId; aprobadas: Set<string> } | null {
   const p = new URLSearchParams(location.hash.slice(1))
@@ -53,7 +69,7 @@ function leerEnlace(): { malla: MallaId; aprobadas: Set<string> } | null {
 
 export function useProgreso() {
   const [compartido, setCompartido] = useState(leerEnlace)
-  const [mallaId, setMallaId] = useState<MallaId | null>(() => compartido?.malla ?? leerMallaElegida())
+  const [mallaId, setMallaId] = useState<MallaId | null>(() => compartido?.malla ?? leerMallaDelEnlace() ?? leerMallaElegida())
   const [datos, setDatos] = useState<Record<MallaId, Guardado>>(() => ({
     du416: leer('du416'),
     '2027': leer('2027'),
