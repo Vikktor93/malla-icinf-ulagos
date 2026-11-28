@@ -190,16 +190,16 @@ export const MALLA_2027: Malla = {
       ['algebra-2', 'Álgebra II', 'basicas', 6, 4, 6, r('algebra-1')],
       ['fisica-general', 'Física General', 'basicas', 6, 4, 6],
       ['prog-avanzada', 'Programación Avanzada', 'software', 4, 5, 6, r('programacion')],
-      ['quimica', 'Química', 'basicas', 2, 4, 4],
+      ['quimica', 'Química', 'basicas', 3, 3, 4],
       ['ciudadania', 'Ciudadanía', 'general', 2, 1, 2],
     ],
     // Semestre 3
     [
       ['calculo-multi', 'Cálculo Multivariable', 'basicas', 5, 5, 6, r('calculo-2')],
-      ['estructuras-discretas', 'Estructuras Discretas', 'basicas', 3, 5, 5, r('algebra-1')],
-      ['electromagnetismo', 'Electromagnetismo', 'basicas', 4, 5, 6, r('calculo-2')],
+      ['estructuras-discretas', 'Estructuras Discretas', 'basicas', 3, 3, 4, r('algebra-1')],
+      ['electromagnetismo', 'Electromagnetismo', 'basicas', 5, 5, 6, r('calculo-2')],
       ['estructuras-datos', 'Estructuras de Datos', 'software', 4, 5, 6, r('prog-avanzada')],
-      ['economia', 'Economía', 'gestion', 4, 3, 4],
+      ['inv-operativa', 'Investigación Operativa', 'gestion', 4, 4, 5, r('algebra-2')],
       ['ingles-1', 'Inglés I', 'general', 2, 3, 3],
     ],
     // Semestre 4
@@ -208,7 +208,7 @@ export const MALLA_2027: Malla = {
       ['estadistica', 'Estadística y Probabilidad', 'basicas', 4, 4, 5, r('calculo-2')],
       ['opticas-ondas', 'Ópticas y Ondas', 'basicas', 4, 6, 6, r('electromagnetismo')],
       ['bases-datos', 'Bases de Datos', 'software', 6, 6, 8],
-      ['electivo-area-1', 'Electivo de Área de Conocimiento I', 'electivos', 2, 1, 2],
+      ['electivo-fi', 'Electivo Formación Integral', 'general', 2, 1, 2],
       ['ingles-2', 'Inglés II', 'general', 2, 3, 3, r('ingles-1')],
     ],
     // Semestre 5
@@ -222,21 +222,21 @@ export const MALLA_2027: Malla = {
     ],
     // Semestre 6
     [
-      ['algoritmos', 'Análisis y Diseño de Algoritmos', 'software', 3, 4, 4],
-      ['electivo-fi', 'Electivo Formación Integral', 'general', 2, 1, 2],
+      ['algoritmos', 'Análisis y Diseño de Algoritmos', 'software', 4, 3, 4],
+      ['electivo-area-1', 'Electivo de Área de Conocimiento I', 'electivos', 2, 1, 2],
       ['backend', 'Tecnologías Backend (ULAB 1)', 'software', 4, 5, 6, r('frontend')],
       ['arq-computadores', 'Arquitectura de Computadores', 'software', 4, 4, 5],
-      ['ia', 'Inteligencia Artificial', 'software', 5, 3, 5, r('automatas')],
+      ['ia', 'Inteligencia Artificial', 'software', 6, 2, 5, r('automatas')],
       ['ingles-ingenieria', 'Inglés para Ingeniería', 'general', 2, 3, 3, r('ingles-3')],
       ['practica-intermedia', 'Práctica Intermedia', 'electivos', 0, 8, 5, r('bases-datos')],
     ],
     // Semestre 7
     [
-      ['inv-operativa', 'Investigación Operativa', 'gestion', 4, 4, 5, r('algebra-2')],
+      ['economia', 'Economía', 'gestion', 3, 3, 4],
       ['ing-software', 'Ingeniería de Software', 'gestion', 4, 6, 6, r('bases-datos')],
-      ['sist-operativos', 'Sistemas Operativos', 'sistemas', 4, 4, 5],
-      ['redes', 'Redes y Comunicación', 'sistemas', 6, 3, 6, r('arq-computadores')],
-      ['deep-learning', 'Deep Learning', 'sistemas', 4, 4, 5, r('ia')],
+      ['sist-operativos', 'Sistemas Operativos', 'sistemas', 3, 6, 6],
+      ['redes', 'Redes y Comunicación', 'sistemas', 5, 5, 6, r('arq-computadores')],
+      ['deep-learning', 'Deep Learning', 'software', 3, 5, 5, r('ia')],
       ['ingles-tecnico', 'Inglés Técnico para Informática', 'general', 2, 3, 3, r('ingles-ingenieria')],
     ],
     // Semestre 8
@@ -244,9 +244,9 @@ export const MALLA_2027: Malla = {
       ['nube', 'Tecnologías en la Nube', 'sistemas', 4, 7, 7, r('redes')],
       ['taller-ing-software', 'Taller de Ingeniería de Software (ULAB 2)', 'gestion', 2, 4, 4, r('ing-software')],
       ['sist-informacion', 'Sistemas de Información', 'gestion', 4, 6, 6],
-      ['seguridad', 'Seguridad Informática', 'sistemas', 4, 7, 7, r('redes')],
-      ['electivo-area-2', 'Electivo de Área de Conocimiento II', 'gestion', 2, 1, 2],
-      ['formulacion-proyectos', 'Formulación y Evaluación de Proyectos', 'gestion', 4, 3, 4],
+      ['seguridad', 'Seguridad Informática', 'sistemas', 5, 6, 7, r('redes')],
+      ['electivo-area-2', 'Electivo de Área de Conocimiento II', 'electivos', 2, 1, 2],
+      ['formulacion-proyectos', 'Formulación y Evaluación de Proyectos', 'gestion', 3, 4, 4],
     ],
     // Semestre 9
     [
