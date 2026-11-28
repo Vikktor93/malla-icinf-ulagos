@@ -4,6 +4,28 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.9.0] - 2026-11-27
+
+Pensada para la difusión entre estudiantes nuevos mediante un código QR.
+
+### Agregado
+
+- Enlace directo a cada malla: `?malla=2027` abre la Malla 2027 y `?malla=du416` la Malla DU 416,
+  sin pasar por la pantalla de elección. La malla queda guardada y el parámetro se limpia de la
+  barra de direcciones.
+- Mensaje de bienvenida para estudiantes nuevos, con un acceso a la Guía. Aparece mientras no hay
+  ramos marcados y no vuelve a mostrarse una vez cerrado.
+- Interfaz simplificada mientras no hay ramos aprobados: la barra superior muestra los semestres,
+  ramos y créditos de la malla, y las estadísticas, el enlace para compartir, el PDF y el reinicio
+  se habilitan al marcar el primer ramo.
+- Código QR de la Malla 2027 listo para imprimir, en PNG de alta resolución y en SVG (`docs/qr`).
+
+### Cambiado
+
+- Nueva bajada "Malla interactiva y planificador académico" en la pantalla de inicio, la
+  descripción del sitio y el README.
+- Al reiniciar el avance la plataforma vuelve a la pestaña Malla.
+
 ## [1.8.1] - 2026-11-27
 
 ### Corregido

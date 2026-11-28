@@ -7,9 +7,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
-Plataforma web para que estudiantes de Ingeniería Civil en Informática revisen su malla
-(DU 416 para cohortes 2024-2026, o Malla 2027 en adelante), marquen sus ramos aprobados y vean
-qué pueden inscribir.
+**Malla interactiva y planificador académico.** Plataforma web para que estudiantes de Ingeniería
+Civil en Informática revisen su malla (DU 416 para cohortes 2024-2026, o Malla 2027 en adelante),
+marquen sus ramos aprobados y vean qué pueden inscribir.
 
 **Plataforma en línea:** https://malla-icinf-ulagos.vercel.app/
 
@@ -18,6 +18,11 @@ qué pueden inscribir.
 ## Funcionalidades
 
 - Elección de malla (DU 416: 11 semestres, 330 SCT, 65 asignaturas / 2027: 10 semestres, 300 SCT, 56 asignaturas).
+- Enlace directo a cada malla (`?malla=2027` o `?malla=du416`), pensado para códigos QR y
+  difusión: abre la malla sin pasar por la pantalla de elección.
+- Bienvenida para estudiantes nuevos y una interfaz simplificada mientras no hay ramos marcados:
+  se muestra solo la malla con sus cifras generales, y las estadísticas, el enlace para compartir,
+  el PDF y el reinicio aparecen al marcar el primer ramo aprobado.
 - Cada ramo muestra SCT, horas de docencia directa (DD) y trabajo autónomo (TA), área y estado:
   aprobada, puedes inscribirla, requiere Consejo de Carrera o con previaturas pendientes.
 - Al pasar el cursor o enfocar un ramo se dibujan sus conexiones: toda la cadena de previaturas
@@ -55,6 +60,17 @@ qué pueden inscribir.
   electrónico.
 - Modo claro y oscuro. Por defecto sigue el tema del sistema operativo y recuerda la elección del
   estudiante.
+
+## Enlaces directos y código QR
+
+| Malla | Enlace directo |
+|---|---|
+| Malla 2027 | https://malla-icinf-ulagos.vercel.app/?malla=2027 |
+| Malla DU 416 | https://malla-icinf-ulagos.vercel.app/?malla=du416 |
+
+El enlace deja elegida la malla en el navegador del estudiante y luego se limpia de la barra de
+direcciones. En [`docs/qr`](docs/qr) está el código QR de la Malla 2027 listo para imprimir, en PNG
+de alta resolución y en SVG vectorial.
 
 ## Stack tecnológico
 
@@ -114,6 +130,9 @@ qué pueden inscribir.
 └── 📁malla-icinf
     └── 📁docs
         ├── demo.gif
+        └── 📁qr
+            ├── qr-malla-2027.png
+            ├── qr-malla-2027.svg
     └── 📁public
         ├── apple-touch-icon.png
         ├── favicon.svg
@@ -130,6 +149,7 @@ qué pueden inscribir.
             ├── IconoGitHub.tsx
             ├── Inscribir.tsx
             ├── MapaMalla.tsx
+            ├── MensajeBienvenida.tsx
             ├── Modal.tsx
             ├── Reportar.tsx
             ├── SugerirMejoras.tsx
@@ -221,6 +241,8 @@ repositorio:
 - [x] Mostrar los ramos atrasados solo en el período en que se dictan
 - [x] Incorporar en la Guía el valor oficial de 1 SCT en la Universidad de Los Lagos
 - [x] Canal para reportar problemas y sugerir mejoras sin necesidad de una cuenta de GitHub
+- [x] Enlace directo por malla y código QR para la difusión entre estudiantes nuevos
+- [x] Bienvenida e interfaz simplificada mientras el estudiante no marca ramos aprobados
 
 ### Fase 5: Estadísticas para el estudiante
 
@@ -238,8 +260,8 @@ repositorio:
 - [x] Horas semanales de docencia directa (DD) y trabajo autónomo (TA) por semestre, en la malla,
   las estadísticas y el PDF
 - [ ] Año de ingreso en la pantalla de inicio, opcional
-- [ ] Etiqueta de generación en la barra superior para editar el año de ingreso
-- [ ] Ritmo respecto de la generación del estudiante, con un mensaje de tono neutro
+- [ ] Año de ingreso visible en la barra superior, con opción para editarlo
+- [ ] Ritmo según el año de ingreso, con un mensaje de tono neutro
 - [ ] Egreso según la duración formal de la malla y egreso estimado según el avance
 - [ ] Año de ingreso, ritmo y egreso estimado en el informe PDF
 
@@ -304,4 +326,4 @@ Si tienes una idea para mejorar la plataforma, compártela en
 
 ---
 
-**Versión:** 1.8.1 | **Última actualización:** 27 de noviembre de 2026
+**Versión:** 1.9.0 | **Última actualización:** 27 de noviembre de 2026
