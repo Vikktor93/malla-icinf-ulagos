@@ -5,6 +5,7 @@ import { calcularEstadisticas } from './estadisticas'
 import { indexar, nombrePeriodo, opcionesInscripcion, topeSCT, type Estado } from './malla'
 import { AMBAR, BRUMA, MAR, MAR_SUAVE, MAREA, NIEBLA } from './pdfColores'
 import { dibujarEstadisticas } from './pdfEstadisticas'
+import { textoPeriodo } from './ingreso'
 
 interface Datos {
   malla: Malla
@@ -199,7 +200,8 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
 
   /* ---------------- Página 2: estadísticas ---------------- */
   doc.addPage('a4', 'landscape')
-  dibujarEstadisticas(doc, malla, calcularEstadisticas(malla, aprobadas, indexar(malla)), anioIngreso)
+  const est = calcularEstadisticas(malla, aprobadas, indexar(malla), anioIngreso)
+  dibujarEstadisticas(doc, malla, est, anioIngreso)
 
   /* ---------------- Página 3: inscripción y detalle ---------------- */
   doc.addPage('a4', 'portrait')
@@ -272,6 +274,41 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
       : 'No ha armado un plan de inscripción.'
     doc.text(resumenPlan, M, y)
     y += 12
+
+    // Plan posible de los semestres que faltan, el mismo de Mis estadísticas
+    const { plan: posible, cargaSemestral } = est.proyeccion
+    titulo('Un plan posible para los semestres que faltan')
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(8.5)
+    doc.setTextColor(MAR_SUAVE)
+    const explicacion = doc.splitTextToSize(
+      `Ubica cada ramo pendiente en el primer semestre en que se dicta y en que ya tendría aprobados sus requisitos, con hasta ${cargaSemestral} SCT por semestre. Supone que se aprueba todo lo que se inscribe; no es una inscripción.`,
+      WP - 2 * M,
+    ) as string[]
+    doc.text(explicacion, M, y + 2)
+    y += explicacion.length * 3.8 + 2
+    autoTable(doc, {
+      ...estiloTabla,
+      startY: y,
+      head: [['Semestre', 'Período', 'Ramos', 'SCT']],
+      body: posible.semestres.map((s, i) => [
+        String(i + 1),
+        textoPeriodo(s.periodo),
+        s.ramos.map((a) => a.nombre).join(', ') || 'Sin ramos que pueda inscribir en este período',
+        String(s.sct),
+      ]),
+      columnStyles: {
+        0: { cellWidth: 17, halign: 'center' },
+        1: { cellWidth: 34, textColor: MAR_SUAVE },
+        3: { cellWidth: 12, halign: 'right' },
+      },
+    })
+    y = finTabla() + 10
+    // Que el título del detalle no quede solo al final de la página
+    if (y > 250) {
+      doc.addPage('a4', 'portrait')
+      y = 18
+    }
   }
 
   titulo('Detalle por semestre')
