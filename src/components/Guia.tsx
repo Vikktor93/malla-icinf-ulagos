@@ -200,7 +200,8 @@ function UsarMalla() {
           </Item>
           <Item icono={<ChartColumn size={16} />} titulo="Mis estadísticas">
             La pestaña junto a la búsqueda muestra tu avance en gráficos: por semestre, por área, hacia cada hito, los ramos que
-            más te conviene priorizar y una estimación mínima de los semestres que te faltan.
+            más te conviene priorizar y un plan posible de los semestres que te faltan, que respeta los requisitos y el
+            semestre del año en que se dicta cada ramo.
           </Item>
           <Item icono={<CalendarDays size={16} />} titulo="Año de ingreso">
             Es opcional. Agrégalo bajo el nombre de la malla para ver en Mis estadísticas y en el PDF tu egreso según la

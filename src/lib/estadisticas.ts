@@ -1,6 +1,8 @@
 import { AREAS } from '../data/mallas'
 import type { AreaId, Asignatura, Malla } from '../data/types'
+import { periodoInicio } from './ingreso'
 import { descendientes, SCT_RECOMENDADOS, type Indice } from './malla'
+import { simularPlan, type Plan } from './plan'
 
 const sumaSCT = (xs: Asignatura[]) => xs.reduce((t, a) => t + a.sct, 0)
 
@@ -42,8 +44,10 @@ export interface Estadisticas {
     porCreditos: number
     /** Semestres necesarios por la cadena de previaturas más larga pendiente */
     porPreviaturas: number
-    /** Estimación mínima: el mayor de los dos valores anteriores */
-    minimo: number
+    /** Plan posible semestre a semestre, desde el período en curso */
+    plan: Plan
+    /** Semestres que faltan según el plan (nunca menos que las dos referencias anteriores) */
+    semestres: number
   }
 }
 
@@ -70,7 +74,13 @@ function cadenaPendienteMasLarga(malla: Malla, aprobadas: Set<string>, idx: Indi
   return pendientes.reduce((m, a) => Math.max(m, profundidad(a)), 0)
 }
 
-export function calcularEstadisticas(malla: Malla, aprobadas: Set<string>, idx: Indice): Estadisticas {
+export function calcularEstadisticas(
+  malla: Malla,
+  aprobadas: Set<string>,
+  idx: Indice,
+  anioIngreso: number | null = null,
+  hoy = new Date(),
+): Estadisticas {
   const aprob = (xs: Asignatura[]) => xs.filter((a) => aprobadas.has(a.id))
 
   const porSemestre = Array.from({ length: malla.semestres }, (_, i) => {
@@ -108,6 +118,7 @@ export function calcularEstadisticas(malla: Malla, aprobadas: Set<string>, idx: 
   const cargaSemestral = Math.max(SCT_RECOMENDADOS, ...porSemestre.map((s) => s.sctTotal))
   const porCreditos = Math.ceil(sctPendientes / cargaSemestral)
   const porPreviaturas = cadenaPendienteMasLarga(malla, aprobadas, idx)
+  const plan = simularPlan(malla, aprobadas, periodoInicio(anioIngreso, hoy), cargaSemestral)
 
   return {
     porSemestre,
@@ -115,6 +126,13 @@ export function calcularEstadisticas(malla: Malla, aprobadas: Set<string>, idx: 
     licenciatura: { aprobados: sumaSCT(aprob(lic)), total: sumaSCT(lic) },
     titulo: { aprobados: sumaSCT(aprob(malla.asignaturas)), total: sumaSCT(malla.asignaturas) },
     ramosClave,
-    proyeccion: { sctPendientes, cargaSemestral, porCreditos, porPreviaturas, minimo: Math.max(porCreditos, porPreviaturas) },
+    proyeccion: {
+      sctPendientes,
+      cargaSemestral,
+      porCreditos,
+      porPreviaturas,
+      plan,
+      semestres: Math.max(plan.semestres.length, porCreditos, porPreviaturas),
+    },
   }
 }

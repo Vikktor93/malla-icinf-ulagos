@@ -1,8 +1,9 @@
-import { CalendarDays, Info } from 'lucide-react'
+import { CalendarDays, Info, ListOrdered } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
 import type { Malla } from '../data/types'
 import type { Estadisticas as Datos } from '../lib/estadisticas'
 import { calcularEgreso, textoPeriodo } from '../lib/ingreso'
+import { PlanPosible } from './PlanPosible'
 
 interface Props {
   malla: Malla
@@ -43,7 +44,7 @@ export function Estadisticas({ malla, datos, onIr, onVerMalla, anioIngreso, onAg
           </div>
         </Tarjeta>
 
-        <Proyeccion malla={malla} datos={datos} anioIngreso={anioIngreso} onAgregarIngreso={onAgregarIngreso} />
+        <Proyeccion malla={malla} datos={datos} anioIngreso={anioIngreso} onAgregarIngreso={onAgregarIngreso} onIr={onIr} />
 
         <RamosClave datos={datos} onIr={onIr} />
       </div>
@@ -112,14 +113,19 @@ function Proyeccion({
   datos,
   anioIngreso,
   onAgregarIngreso,
+  onIr,
 }: {
   malla: Malla
   datos: Datos
   anioIngreso: number | null
   onAgregarIngreso?: () => void
+  onIr: (id: string) => void
 }) {
-  const { sctPendientes, cargaSemestral, porCreditos, porPreviaturas, minimo } = datos.proyeccion
-  const egreso = anioIngreso ? calcularEgreso(anioIngreso, malla.semestres, minimo) : null
+  const [verPlan, setVerPlan] = useState(false)
+  const { sctPendientes, cargaSemestral, porCreditos, porPreviaturas, plan, semestres } = datos.proyeccion
+  const ultimo = plan.semestres.at(-1)
+  const egreso = anioIngreso && ultimo ? calcularEgreso(anioIngreso, malla.semestres, ultimo.periodo) : null
+  const hayConsejo = malla.asignaturas.some((a) => a.requisitos.some((q) => q.tipo === 'consejo'))
   if (sctPendientes === 0) {
     return (
       <Tarjeta titulo="Proyección de egreso">
@@ -129,21 +135,26 @@ function Proyeccion({
     )
   }
   return (
-    <Tarjeta titulo="Proyección de egreso" bajada="Semestres que te faltan, como mínimo">
+    <Tarjeta titulo="Proyección de egreso" bajada="Semestres que te faltan, según un plan posible">
       <p className="font-display leading-none font-extrabold">
-        <span className="text-[44px] tabular-nums">{minimo}</span>
-        <span className="ml-2 text-[20px]">{minimo === 1 ? 'semestre' : 'semestres'}</span>
+        <span className="text-[44px] tabular-nums">{semestres}</span>
+        <span className="ml-2 text-[20px]">{semestres === 1 ? 'semestre' : 'semestres'}</span>
       </p>
-      <ul className="mt-4 space-y-2 text-[13px] leading-snug">
-        <li className={porCreditos >= porPreviaturas ? '' : 'text-mar-suave'}>
-          <strong className="font-semibold tabular-nums">{porCreditos}</strong> por créditos: te faltan {sctPendientes} SCT, con
-          hasta {cargaSemestral} SCT por semestre.
-        </li>
-        <li className={porPreviaturas > porCreditos ? '' : 'text-mar-suave'}>
-          <strong className="font-semibold tabular-nums">{porPreviaturas}</strong> por previaturas: tu cadena de ramos pendientes más
-          larga tiene {porPreviaturas} {porPreviaturas === 1 ? 'eslabón' : 'eslabones'}, y cada uno toma al menos un semestre.
-        </li>
-      </ul>
+      <p className="mt-4 text-[13px] leading-snug">
+        El plan respeta los requisitos de cada ramo, el semestre del año en que se dicta y hasta {cargaSemestral} SCT por semestre.
+      </p>
+      <p className="mt-2 text-[12.5px] leading-snug text-mar-suave">
+        Como referencia, sin mirar cuándo se dicta cada ramo: {porCreditos} por créditos ({sctPendientes} SCT pendientes) y{' '}
+        {porPreviaturas} por tu cadena de previaturas más larga.
+      </p>
+      <button
+        type="button"
+        onClick={() => setVerPlan(true)}
+        className="mt-3 flex h-9 items-center gap-2 rounded-full bg-superficie px-4 text-[13.5px] font-semibold ring-1 ring-bruma transition-colors hover:ring-marea"
+      >
+        <ListOrdered size={16} className="text-marea" aria-hidden /> Ver un plan posible
+      </button>
+      {verPlan && <PlanPosible plan={plan} carga={cargaSemestral} onIr={onIr} onCerrar={() => setVerPlan(false)} />}
       {egreso ? (
         <div className="mt-4 border-t border-bruma pt-3">
           <p className="text-[12px] font-semibold text-mar-suave">Ingreso {anioIngreso}</p>
@@ -179,8 +190,8 @@ function Proyeccion({
         <Info size={15} className="mt-px shrink-0 text-marea" aria-hidden />
         <span>
           <strong className="font-semibold text-tinta">Estimación referencial.</strong> Supone que apruebas todos los ramos que
-          inscribas y no considera el período en que se dicta cada uno, así que tu egreso real puede tomar más tiempo.
-          {egreso && ' El semestre en curso cuenta como uno de los que te faltan.'}
+          inscribas. El semestre en curso cuenta como uno de los que te faltan.
+          {hayConsejo && ' Los ramos que requieren autorización del consejo se ubican cuando ya tienes aprobados los semestres anteriores.'}
         </span>
       </p>
     </Tarjeta>

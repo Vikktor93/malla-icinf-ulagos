@@ -12,7 +12,7 @@ export interface Periodo {
 export interface Egreso {
   /** Último semestre de la malla si se cursa en su duración formal */
   formal: Periodo
-  /** Último semestre según los semestres que faltan, contando desde el período en curso */
+  /** Último semestre del plan posible, contando desde el período en curso */
   estimado: Periodo
   /** El egreso estimado es posterior al de la duración formal */
   posterior: boolean
@@ -83,12 +83,17 @@ export function periodoEnCurso(hoy = new Date()): Periodo {
   return { anio: m === 11 ? y + 1 : y, semestre: 1 }
 }
 
-/** Egreso según la duración formal de la malla y egreso estimado según los semestres que faltan. */
-export function calcularEgreso(anioIngreso: number, semestresMalla: number, faltan: number, hoy = new Date()): Egreso {
-  const inicio = anioIngreso * 2
-  const formal = inicio + semestresMalla - 1
-  // Quien aún no ingresa (por ejemplo, la cohorte del año siguiente) parte en su primer semestre
-  const desde = Math.max(aIndice(periodoEnCurso(hoy)), inicio)
-  const estimado = desde + Math.max(faltan, 1) - 1
-  return { formal: dePeriodo(formal), estimado: dePeriodo(estimado), posterior: estimado > formal }
+/**
+ * Período en que parte el plan de los semestres que faltan: el período en curso o, si el estudiante
+ * aún no ingresa (por ejemplo, la cohorte del año siguiente), su primer semestre.
+ */
+export function periodoInicio(anioIngreso: number | null, hoy = new Date()): Periodo {
+  const enCurso = periodoEnCurso(hoy)
+  return anioIngreso && aIndice(enCurso) < anioIngreso * 2 ? { anio: anioIngreso, semestre: 1 } : enCurso
+}
+
+/** Egreso según la duración formal de la malla y egreso estimado según el último semestre del plan. */
+export function calcularEgreso(anioIngreso: number, semestresMalla: number, estimado: Periodo): Egreso {
+  const formal = anioIngreso * 2 + semestresMalla - 1
+  return { formal: dePeriodo(formal), estimado, posterior: aIndice(estimado) > formal }
 }

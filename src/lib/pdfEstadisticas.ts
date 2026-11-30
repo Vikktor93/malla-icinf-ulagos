@@ -29,8 +29,8 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, a
     17,
     { align: 'right' },
   )
-  const egreso =
-    anioIngreso && e.proyeccion.sctPendientes > 0 ? calcularEgreso(anioIngreso, malla.semestres, e.proyeccion.minimo) : null
+  const ultimo = e.proyeccion.plan.semestres.at(-1)
+  const egreso = anioIngreso && ultimo ? calcularEgreso(anioIngreso, malla.semestres, ultimo.periodo) : null
 
   const tarjeta = (x: number, y: number, w: number, h: number, titulo: string, bajada: string) => {
     doc.setFillColor('#FFFFFF')
@@ -50,7 +50,7 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, a
   /* ---------------- Fila 1: hitos, proyección y ramos clave ---------------- */
   const y1 = 23
   // Con año de ingreso, la fila crece para dar espacio al egreso
-  const h1 = egreso ? 80 : 70
+  const h1 = egreso ? 84 : 72
   const w1 = (W - 2 * M - 2 * gap) / 3
 
   // Hitos
@@ -62,7 +62,7 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, a
   // Proyección de egreso
   x += w1 + gap
   const p = e.proyeccion
-  tarjeta(x, y1, w1, h1, 'Proyección de egreso', 'Semestres que faltan, como mínimo')
+  tarjeta(x, y1, w1, h1, 'Proyección de egreso', 'Semestres que faltan, según un plan posible')
   doc.setTextColor(MAR)
   doc.setFont('helvetica', 'bold')
   if (p.sctPendientes === 0) {
@@ -70,15 +70,15 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, a
     doc.text('Malla completa', x + 5, y1 + 30)
   } else {
     doc.setFontSize(30)
-    doc.text(String(p.minimo), x + 5, y1 + 28)
-    const anchoNum = doc.getTextWidth(String(p.minimo))
+    doc.text(String(p.semestres), x + 5, y1 + 28)
+    const anchoNum = doc.getTextWidth(String(p.semestres))
     doc.setFontSize(13)
-    doc.text(p.minimo === 1 ? 'semestre' : 'semestres', x + 7 + anchoNum, y1 + 28)
+    doc.text(p.semestres === 1 ? 'semestre' : 'semestres', x + 7 + anchoNum, y1 + 28)
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(8)
     const lineas = [
-      `${p.porCreditos} por créditos: faltan ${p.sctPendientes} SCT, con hasta ${p.cargaSemestral} SCT por semestre.`,
-      `${p.porPreviaturas} por previaturas: la cadena de ramos pendientes más larga tiene ${p.porPreviaturas} ${p.porPreviaturas === 1 ? 'eslabón' : 'eslabones'}.`,
+      `El plan respeta los requisitos, el semestre del año en que se dicta cada ramo y hasta ${p.cargaSemestral} SCT por semestre. Está completo en la página 3.`,
+      `Como referencia: ${p.porCreditos} por créditos (${p.sctPendientes} SCT pendientes) y ${p.porPreviaturas} por la cadena de previaturas más larga.`,
     ]
     let yy = y1 + 36
     for (const l of lineas) {
@@ -109,8 +109,7 @@ export function dibujarEstadisticas(doc: jsPDF, malla: Malla, e: Estadisticas, a
     // Nota con ícono de información, sobre fondo suave
     doc.setFontSize(7)
     const nota = doc.splitTextToSize(
-      'Estimación referencial: supone que se aprueban todos los ramos inscritos y no considera el período en que se dicta cada uno, así que el egreso real puede tomar más tiempo.' +
-        (egreso ? ' El semestre en curso cuenta como uno de los que faltan.' : ''),
+      'Estimación referencial: supone que se aprueban todos los ramos inscritos. El semestre en curso cuenta como uno de los que faltan.',
       w1 - 19,
     ) as string[]
     const altoNota = nota.length * 2.9 + 3.6
