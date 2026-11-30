@@ -5,7 +5,8 @@ import { calcularEstadisticas } from './estadisticas'
 import { indexar, nombrePeriodo, opcionesInscripcion, topeSCT, type Estado } from './malla'
 import { AMBAR, BRUMA, MAR, MAR_SUAVE, MAREA, NIEBLA } from './pdfColores'
 import { dibujarEstadisticas } from './pdfEstadisticas'
-import { textoPeriodo } from './ingreso'
+import { periodoEnCurso, textoPeriodo } from './ingreso'
+import { explicarPlan } from './plan'
 
 interface Datos {
   malla: Malla
@@ -281,8 +282,20 @@ export async function descargarPDF({ malla, aprobadas, estados, referencia, plan
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(8.5)
     doc.setTextColor(MAR_SUAVE)
+    const inicio = posible.semestres[0]
+    const hoy = periodoEnCurso()
+    const enCurso = inicio && inicio.periodo.anio === hoy.anio && inicio.periodo.semestre === hoy.semestre
+    const { espera } = explicarPlan(posible)
     const explicacion = doc.splitTextToSize(
-      `Ubica cada ramo pendiente en el primer semestre en que se dicta y en que ya tendría aprobados sus requisitos, con hasta ${cargaSemestral} SCT por semestre. Supone que se aprueba todo lo que se inscribe; no es una inscripción.`,
+      'Cómo se calcula: ' +
+        (inicio
+          ? `el plan parte en el ${textoPeriodo(inicio.periodo)}${enCurso ? ', porque el semestre en curso cuenta como uno de los que faltan' : ''}. `
+          : '') +
+        `En cada semestre entran los ramos que se dictan en ese período del año y cuyos requisitos ya estarían aprobados, con hasta ${cargaSemestral} SCT por semestre; primero los ramos de semestres anteriores y, entre ellos, los que abren más ramos. ` +
+        (espera
+          ? `Por ejemplo, ${espera.ramo.nombre} necesita ${espera.previo.nombre} (${textoPeriodo(espera.periodoPrevio)}) y solo se dicta en el ${espera.periodo.semestre === 1 ? 'primer' : 'segundo'} semestre del año, por eso queda en el ${textoPeriodo(espera.periodo)}. `
+          : '') +
+        'Supone que se aprueba todo lo que se inscribe y no considera reprobaciones, cupos, topes de horario ni cambios en la programación. No es una inscripción.',
       WP - 2 * M,
     ) as string[]
     doc.text(explicacion, M, y + 2)
