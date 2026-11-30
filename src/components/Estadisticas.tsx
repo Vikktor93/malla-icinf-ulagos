@@ -3,6 +3,7 @@ import { useId, useState, type ReactNode } from 'react'
 import type { Malla } from '../data/types'
 import type { Estadisticas as Datos } from '../lib/estadisticas'
 import { calcularEgreso, textoPeriodo } from '../lib/ingreso'
+import { ComoSeCalcula } from './ComoSeCalcula'
 import { PlanPosible } from './PlanPosible'
 
 interface Props {
@@ -122,6 +123,7 @@ function Proyeccion({
   onIr: (id: string) => void
 }) {
   const [verPlan, setVerPlan] = useState(false)
+  const [verCalculo, setVerCalculo] = useState(false)
   const { sctPendientes, cargaSemestral, porCreditos, porPreviaturas, plan, semestres } = datos.proyeccion
   const ultimo = plan.semestres.at(-1)
   const egreso = anioIngreso && ultimo ? calcularEgreso(anioIngreso, malla.semestres, ultimo.periodo) : null
@@ -155,6 +157,18 @@ function Proyeccion({
         <ListOrdered size={16} className="text-marea" aria-hidden /> Ver un plan posible
       </button>
       {verPlan && <PlanPosible plan={plan} carga={cargaSemestral} onIr={onIr} onCerrar={() => setVerPlan(false)} />}
+      {verCalculo && (
+        <ComoSeCalcula
+          malla={malla}
+          datos={datos}
+          anioIngreso={anioIngreso}
+          onVerPlan={() => {
+            setVerCalculo(false)
+            setVerPlan(true)
+          }}
+          onCerrar={() => setVerCalculo(false)}
+        />
+      )}
       {egreso ? (
         <div className="mt-4 border-t border-bruma pt-3">
           <p className="text-[12px] font-semibold text-mar-suave">Ingreso {anioIngreso}</p>
@@ -191,7 +205,14 @@ function Proyeccion({
         <span>
           <strong className="font-semibold text-tinta">Estimación referencial.</strong> Supone que apruebas todos los ramos que
           inscribas. El semestre en curso cuenta como uno de los que te faltan.
-          {hayConsejo && ' Los ramos que requieren autorización del consejo se ubican cuando ya tienes aprobados los semestres anteriores.'}
+          {hayConsejo && ' Los ramos que requieren autorización del consejo se ubican cuando ya tienes aprobados los semestres anteriores.'}{' '}
+          <button
+            type="button"
+            onClick={() => setVerCalculo(true)}
+            className="font-semibold text-marea underline underline-offset-2 hover:text-tinta"
+          >
+            ¿Cómo se calcula?
+          </button>
         </span>
       </p>
     </Tarjeta>
