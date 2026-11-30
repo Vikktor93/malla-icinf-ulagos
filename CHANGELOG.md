@@ -4,6 +4,24 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.11.0] - 2026-11-30
+
+### Agregado
+
+- Plan posible de los semestres que faltan, en la proyección de egreso de Mis estadísticas (botón
+  "Ver un plan posible") y en el PDF. Ubica cada ramo pendiente en el primer semestre en que se
+  dicta y en que sus requisitos ya estarían aprobados, con la carga semestral de la malla, y da
+  prioridad a los ramos de semestres anteriores. Cada ramo del plan abre su detalle.
+
+### Corregido
+
+- La proyección de egreso subestimaba los semestres que faltan cuando había líneas de ramos
+  atrasadas, porque calculaba por separado los créditos y la cadena de previaturas e ignoraba el
+  semestre del año en que se dicta cada ramo. Ahora los semestres que faltan y el egreso estimado
+  salen del plan posible; los créditos y la cadena de previaturas quedan como referencia.
+- Los ramos que requieren autorización del consejo se ubican en el plan cuando ya están aprobados
+  todos los semestres anteriores al del ramo.
+
 ## [1.10.0] - 2026-11-27
 
 Segunda parte de la fase 6: perfil y ritmo del estudiante.

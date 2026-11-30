@@ -48,7 +48,10 @@ marquen sus ramos aprobados y vean qué pueden inscribir.
 - Indicadores de avance: créditos y ramos aprobados, porcentaje hacia la Licenciatura (semestres
   1 al 8) y hacia el Título profesional (toda la malla).
 - Vista "Mis estadísticas" con gráficos de avance por semestre y por área de formación,
-  indicadores de los hitos, ramos clave pendientes y una proyección mínima de egreso.
+  indicadores de los hitos, ramos clave pendientes y una proyección de egreso.
+- Plan posible de los semestres que faltan: simula semestre a semestre qué ramos se pueden inscribir
+  respetando los requisitos, el semestre del año en que se dicta cada ramo y la carga semestral. Se
+  ve en Mis estadísticas y en el PDF, y es la base del egreso estimado.
 - Año de ingreso opcional, que se indica en la pantalla de inicio o desde la barra superior. Con él,
   la proyección muestra el egreso según la duración de la malla y el egreso estimado según el
   avance, con un mensaje de tono neutro cuando el estimado es posterior. Ambos aparecen también en
@@ -155,6 +158,7 @@ de alta resolución y en SVG vectorial.
             ├── Inscribir.tsx
             ├── MapaMalla.tsx
             ├── MensajeBienvenida.tsx
+            ├── PlanPosible.tsx
             ├── Modal.tsx
             ├── Reportar.tsx
             ├── SugerirMejoras.tsx
@@ -170,6 +174,7 @@ de alta resolución y en SVG vectorial.
             ├── pdf.ts
             ├── pdfColores.ts
             ├── pdfEstadisticas.ts
+            ├── plan.ts
             ├── useProgreso.ts
             ├── useTema.ts
         ├── App.tsx
@@ -332,4 +337,4 @@ Si tienes una idea para mejorar la plataforma, compártela en
 
 ---
 
-**Versión:** 1.10.0 | **Última actualización:** 27 de noviembre de 2026
+**Versión:** 1.11.0 | **Última actualización:** 27 de noviembre de 2026
