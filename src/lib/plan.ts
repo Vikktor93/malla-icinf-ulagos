@@ -97,3 +97,66 @@ export function simularPlan(malla: Malla, aprobadas: Set<string>, inicio: Period
   while (semestres.length > 0 && semestres[semestres.length - 1].ramos.length === 0) semestres.pop()
   return { semestres, incompleto: pendientes.length > 0 }
 }
+
+/** Un ramo que el plan deja un semestre más tarde porque solo se dicta en un período del año. */
+export interface EsperaPorPeriodo {
+  ramo: Asignatura
+  previo: Asignatura
+  periodoPrevio: Periodo
+  periodo: Periodo
+}
+
+export interface ExplicacionPlan {
+  /** Cadena más larga de ramos pendientes unidos por previaturas, en orden */
+  cadena: Asignatura[]
+  /** Ejemplo de ramo que espera un período por su semestre de dictación, si lo hay */
+  espera: EsperaPorPeriodo | null
+}
+
+const indice = (p: Periodo) => p.anio * 2 + (p.semestre - 1)
+
+/** Datos del propio plan para explicar al estudiante cómo se armó. */
+export function explicarPlan(plan: Plan): ExplicacionPlan {
+  const ubicacion = new Map<string, { a: Asignatura; periodo: Periodo }>()
+  for (const s of plan.semestres) for (const a of s.ramos) ubicacion.set(a.id, { a, periodo: s.periodo })
+
+  // Cadena más larga de ramos pendientes, con el mismo criterio de espera que usa el plan
+  const memo = new Map<string, Asignatura[]>()
+  const cadenaDe = (a: Asignatura): Asignatura[] => {
+    const guardada = memo.get(a.id)
+    if (guardada) return guardada
+    memo.set(a.id, [a])
+    let mejor: Asignatura[] = []
+    for (const { a: b } of ubicacion.values()) {
+      if (b.id === a.id || !espera(a, b)) continue
+      const c = cadenaDe(b)
+      if (c.length > mejor.length) mejor = c
+    }
+    const resultado = [...mejor, a]
+    memo.set(a.id, resultado)
+    return resultado
+  }
+  let cadena: Asignatura[] = []
+  for (const { a } of ubicacion.values()) {
+    const c = cadenaDe(a)
+    if (c.length > cadena.length) cadena = c
+  }
+
+  // Ramo que pudo ir el semestre siguiente a su previatura, pero ese período no se dicta
+  let ejemplo: EsperaPorPeriodo | null = null
+  for (const { a, periodo } of ubicacion.values()) {
+    if (a.dictacion === 'ambos') continue
+    for (const q of a.requisitos) {
+      const previo = q.tipo === 'curso' ? ubicacion.get(q.id) : undefined
+      if (!previo || indice(periodo) - indice(previo.periodo) !== 2) continue
+      const candidato = { ramo: a, previo: previo.a, periodoPrevio: previo.periodo, periodo }
+      // Se prefiere el ejemplo de la cadena más larga y, si no, el más temprano del plan
+      const enCadena = cadena.includes(a)
+      const actualEnCadena = ejemplo ? cadena.includes(ejemplo.ramo) : false
+      if (!ejemplo || (enCadena && !actualEnCadena) || (enCadena === actualEnCadena && indice(periodo) < indice(ejemplo.periodo))) {
+        ejemplo = candidato
+      }
+    }
+  }
+  return { cadena, espera: ejemplo }
+}
