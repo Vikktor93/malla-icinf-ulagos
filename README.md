@@ -52,6 +52,8 @@ marquen sus ramos aprobados y vean qué pueden inscribir.
 - Plan posible de los semestres que faltan: simula semestre a semestre qué ramos se pueden inscribir
   respetando los requisitos, el semestre del año en que se dicta cada ramo y la carga semestral. Se
   ve en Mis estadísticas y en el PDF, y es la base del egreso estimado.
+- Explicación del cálculo del egreso con los datos de cada estudiante (enlace "¿Cómo se calcula?"
+  en la proyección de egreso), con un resumen en la Guía y en el PDF.
 - Año de ingreso opcional, que se indica en la pantalla de inicio o desde la barra superior. Con él,
   la proyección muestra el egreso según la duración de la malla y el egreso estimado según el
   avance, con un mensaje de tono neutro cuando el estimado es posterior. Ambos aparecen también en
@@ -149,6 +151,7 @@ de alta resolución y en SVG vectorial.
         └── 📁components
             ├── AnioIngreso.tsx
             ├── Cinta.tsx
+            ├── ComoSeCalcula.tsx
             ├── CorreoContacto.tsx
             ├── Detalle.tsx
             ├── Estadisticas.tsx
@@ -337,4 +340,4 @@ Si tienes una idea para mejorar la plataforma, compártela en
 
 ---
 
-**Versión:** 1.11.0 | **Última actualización:** 27 de noviembre de 2026
+**Versión:** 1.12.0 | **Última actualización:** 27 de noviembre de 2026

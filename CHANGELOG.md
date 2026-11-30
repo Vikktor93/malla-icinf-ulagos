@@ -4,6 +4,18 @@ Todos los cambios relevantes de la plataforma se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa
 [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.12.0] - 2026-11-30
+
+### Agregado
+
+- Enlace "¿Cómo se calcula?" en la nota de la proyección de egreso. Abre una ventana que explica el
+  cálculo paso a paso con los datos del estudiante: el período en que parte el plan, un ramo de su
+  plan que espera por el semestre en que se dicta, la carga semestral, las fechas de egreso, las
+  referencias por créditos y por previaturas (con su cadena de ramos más larga) y lo que la
+  estimación no considera.
+- Sección "¿Cómo se estima tu egreso?" en la Guía.
+- Explicación del cálculo en la página del plan posible del PDF.
+
 ## [1.11.0] - 2026-11-30
 
 ### Agregado
