@@ -218,6 +218,31 @@ function UsarMalla() {
           </Item>
         </ul>
       </Seccion>
+
+      <Seccion titulo="¿Cómo se estima tu egreso?">
+        <p>
+          En Mis estadísticas, la proyección de egreso arma un plan posible con los ramos que te faltan y cuenta cuántos
+          semestres ocupa:
+        </p>
+        <ol className="mt-3 space-y-3">
+          <Paso n={1} titulo="Parte en el semestre en curso">
+            Cuenta como uno de los que te faltan, porque los ramos que estás cursando aún no están aprobados.
+          </Paso>
+          <Paso n={2} titulo="Toma los ramos que se pueden inscribir">
+            En cada semestre entran los ramos que se dictan en ese período del año y cuyos requisitos ya tendrías aprobados.
+          </Paso>
+          <Paso n={3} titulo="Respeta una carga semestral">
+            Hasta lo que suma el semestre más cargado de tu malla: 32 SCT en la DU 416 y 30 SCT en la Malla 2027.
+          </Paso>
+          <Paso n={4} titulo="Ordena por prioridad">
+            Primero los ramos de semestres anteriores y, entre ellos, los que abren más ramos.
+          </Paso>
+        </ol>
+        <p className="mt-3 text-mar-suave">
+          Supone que apruebas todo lo que inscribes y no considera reprobaciones, cupos ni topes de horario. En la tarjeta de
+          proyección, el enlace "¿Cómo se calcula?" te muestra este cálculo con tus propios datos.
+        </p>
+      </Seccion>
     </>
   )
 }
